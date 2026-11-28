@@ -5,3 +5,13 @@ Read MARKET_README.md for scope, reference catalogue, lookup and reproducibility
 ## Source-only development check
 
 Run ./ci-source-check.sh directly in the source export to validate the saved catalogue, receipt binding, probe and lockfile digests, and the known lookup outcomes without installing the Rust binary. This is an offline source regression check only; it does not run the original corpus or Rust core, qualify a binary release, establish publisher authenticity, or replace ./ci-check.sh after installing the verified distribution.
+
+## Shared-core candidate review
+
+The released core pin and original corpus receipts remain unchanged. Run the
+existing local demo with the released distribution, retain its baseline,
+breaking and resolution receipts, then run `python3 -B ci-core-candidate.py
+RELEASED_CORE CANDIDATE_CORE CANDIDATE_SHA256 DEMO_EVIDENCE_DIRECTORY`.
+This reuses the original catalogue verifier and native gate implementation,
+compares the original corpus decisions and fresh demo decision inputs, and
+does not qualify a new public distribution or replace the original receipts.
